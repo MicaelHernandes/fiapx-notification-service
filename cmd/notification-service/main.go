@@ -80,7 +80,7 @@ func run() error {
 			slog.Error("metrics server failed", "error", err)
 		}
 	}()
-	defer server.Shutdown(context.Background())
+	defer func() { _ = server.Shutdown(context.Background()) }()
 
 	slog.Info("notification-service consuming", "queue", eventsQueue)
 	broker.Consume(ctx, eventsQueue, 10, notifyUser.Handle)

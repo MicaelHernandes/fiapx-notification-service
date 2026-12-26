@@ -25,7 +25,7 @@ func TestSendDeliversToSMTPServer(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer listener.Close()
+	defer func() { _ = listener.Close() }()
 	received := make(chan string, 1)
 	go fakeSMTPServer(listener, received)
 
@@ -62,7 +62,7 @@ func fakeSMTPServer(listener net.Listener, received chan<- string) {
 	if err != nil {
 		return
 	}
-	defer conn.Close()
+	defer func() { _ = conn.Close() }()
 	reader := bufio.NewReader(conn)
 	write := func(line string) { _, _ = conn.Write([]byte(line + "\r\n")) }
 
